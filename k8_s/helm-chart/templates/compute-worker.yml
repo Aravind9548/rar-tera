@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compute-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: compute-worker
+  template:
+    metadata:
+      labels:
+        app: compute-worker
+    spec:
+      containers:
+      - name: compute-worker
+        image: {{ .Values.username }}/{{ .Values.images.compute }}
+        imagePullPolicy: Always
+        env:
+          - name: KAFKA_HOST
+            value: "kafka-new:29092"
+          - name: DB_HOST
+            value: "mongodb"

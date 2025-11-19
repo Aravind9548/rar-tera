@@ -1,0 +1,12 @@
+# Docker Hub Username
+username: aravindreddy9548
+
+# Image Tags
+images:
+  api: unit-converter-api:latest
+  compute: unit-converter-compute:latest
+  frontend: unit-converter-frontend:latest
+
+# Service Configuration
+service:
+  type: ClusterIP # <--- This locks down the ports!

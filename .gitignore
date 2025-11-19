@@ -1,0 +1,46 @@
+# --- Terraform (CRITICAL) ---
+# Stops the 200MB+ provider files from being uploaded
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+.terraform.lock.hcl
+
+# --- Heavy Models & Data ---
+# Ignores common large model files (100MB+)
+*.h5
+*.pth
+*.onnx
+*.pt
+*.pkl
+*.bin
+*.tflite
+# Ignore large data folders
+data/
+models/
+datasets/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+
+# --- Node.js ---
+node_modules/
+npm-debug.log
+build/
+dist/
+
+# --- Docker & Kubernetes ---
+mysql_data/
+postgres_data/
+.kube/
+
+# --- IDEs & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
