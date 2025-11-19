@@ -50,3 +50,17 @@ resource "helm_release" "argocd" {
   namespace  = "argocd"
   create_namespace = true
 }
+# Install Nginx Ingress Controller using Helm
+resource "helm_release" "nginx_ingress" {
+  name             = "nginx-ingress"
+  repository       = "https://kubernetes.github.io/ingress-nginx"
+  chart            = "ingress-nginx"
+  namespace        = "ingress-nginx"
+  create_namespace = true 
+
+  # This tells Azure to give you a Real Public IP
+  set {
+    name  = "controller.service.annotations.service\\.beta\\.kubernetes\\.io/azure-load-balancer-health-probe-request-path"
+    value = "/healthz"
+  }
+}
